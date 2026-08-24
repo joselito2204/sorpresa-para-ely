@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para Ely ❤️</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+            linear-gradient(
+                135deg,
+                #ff758c,
+                #ff7eb3
+            );
+
+            overflow: hidden;
+        }
+
+
+        .caja {
+
+            width: 90%;
+
+            max-width: 450px;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            background: white;
+
+            border-radius: 25px;
+
+            box-shadow:
+            0 10px 35px
+            rgba(0,0,0,0.25);
+
+            z-index: 10;
+        }
+
+
+        h1 {
+
+            color: #ff4f70;
+
+            font-size: 30px;
+        }
+
+
+        h2 {
+
+            color: #ff4f70;
+
+        }
+
+
+        p {
+
+            color: #555;
+
+            font-size: 18px;
+
+            line-height: 1.6;
+        }
+
+
+        button {
+
+            border: none;
+
+            padding: 14px 25px;
+
+            margin-top: 15px;
+
+            border-radius: 30px;
+
+            background: #ff4f70;
+
+            color: white;
+
+            font-size: 17px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        button:hover {
+
+            transform: scale(1.08);
+
+            background: #ff3158;
+        }
+
+
+        .oculto {
+
+            display: none;
+        }
+
+
+        .foto {
+
+            width: 90%;
+
+            max-width: 350px;
+
+            max-height: 350px;
+
+            object-fit: cover;
+
+            border-radius: 20px;
+
+            margin-top: 15px;
+
+            box-shadow:
+            0 5px 20px
+            rgba(0,0,0,0.2);
+        }
+
+
+        .corazon {
+
+            position: fixed;
+
+            color: white;
+
+            font-size: 25px;
+
+            animation:
+            caer 5s linear forwards;
+
+            pointer-events: none;
+        }
+
+
+        @keyframes caer {
+
+            0% {
+
+                transform:
+                translateY(-50px)
+                rotate(0deg);
+
+                opacity: 1;
+            }
+
+            100% {
+
+                transform:
+                translateY(110vh)
+                rotate(360deg);
+
+                opacity: 0;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="caja">
+
+
+        <!-- INICIO -->
+
+        <div id="inicio">
+
+            <h1>
+                Hola Ely ❤️
+            </h1>
+
+            <p>
+                Tengo algo que enseñarte...
+            </p>
+
+            <p>
+                Pero tienes que descubrirlo tú misma 👀
+            </p>
+
+            <button onclick="abrirFoto()">
+
+                Abrir 👀
+
+            </button>
+
+        </div>
+
+
+
+        <!-- FOTO DEL PERRITO -->
+
+        <div id="foto" class="oculto">
+
+            <h1>
+                Jaja se parece a ti 😂❤️
+            </h1>
+
+
+            <img
+                src="perrito.jpg"
+                class="foto"
+                alt="Perrito panzón"
+            >
+
+
+            <h2>
+                Este perrito panzón 🐶
+            </h2>
+
+
+            <p>
+
+                Jaja se parece a ti este perrito panzón 😂🐶
+
+                <br>
+
+                No me odies ❤️
+
+            </p>
+
+
+            <button onclick="continuar()">
+
+                Hay algo más... 👀
+
+            </button>
+
+        </div>
+
+
+
+        <!-- FINAL -->
+
+        <div id="final" class="oculto">
+
+            <h1>
+                Bueno... 😂❤️
+            </h1>
+
+
+            <p>
+
+                Me tomé un tiempito para hacer esto
+                porque quería hacerte algo diferente 😂❤️
+
+            </p>
+
+
+            <p>
+
+                Pero bueno...
+
+                eres un perrito panzón 🐶
+                (carita bonita) ❤️
+
+            </p>
+
+
+            <p>
+
+                Espero que no te enojes conmigo jajaja 😂
+
+            </p>
+
+
+            <h1>
+                Me encantas ❤️
+            </h1>
+
+        </div>
+
+
+    </div>
+
+
+
+    <script>
+
+
+        function abrirFoto() {
+
+            document
+            .getElementById("inicio")
+            .classList
+            .add("oculto");
+
+
+            document
+            .getElementById("foto")
+            .classList
+            .remove("oculto");
+
+        }
+
+
+
+        function continuar() {
+
+            document
+            .getElementById("foto")
+            .classList
+            .add("oculto");
+
+
+            document
+            .getElementById("final")
+            .classList
+            .remove("oculto");
+
+
+            crearCorazones();
+
+        }
+
+
+
+        function crearCorazones() {
+
+            for (
+                let i = 0;
+                i < 40;
+                i++
+            ) {
+
+                let corazon =
+                document.createElement("div");
+
+
+                corazon.className =
+                "corazon";
+
+
+                corazon.innerHTML =
+                "❤️";
+
+
+                corazon.style.left =
+                Math.random() * 100 + "vw";
+
+
+                corazon.style.animationDelay =
+                Math.random() * 3 + "s";
+
+
+                corazon.style.fontSize =
+                (15 +
+                Math.random() * 30)
+                + "px";
+
+
+                document.body
+                .appendChild(corazon);
+
+            }
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
